@@ -326,8 +326,6 @@
         color: var(--teal);
         padding-left: 10px;
       }
-
-      /* ── MOBILE LANG SWITCHER ── */
       .mobile-lang-row {
         display: flex;
         gap: 10px;
@@ -365,7 +363,6 @@
         background: rgba(105, 243, 240, 0.1);
         color: #fff;
       }
-
       .mobile-cta {
         margin-top: 14px;
         display: inline-block;
@@ -772,7 +769,7 @@
       .about-section {
         position: relative;
         background: linear-gradient(180deg, #cfe5e4 0 90px, #0b5f64 90px 100%);
-        padding: 0 0 0;
+        padding: 0;
         overflow: hidden;
       }
       .about-top-strip {
@@ -1089,20 +1086,16 @@
         z-index: 8;
       }
 
-      /* ═══════════════════════════════════════
-         PORTFOLIO SECTION — FIXED
-      ═══════════════════════════════════════ */
+      /* ── PORTFOLIO ── */
       .portfolio-section {
         position: relative;
         min-height: 80vh;
         padding: 115px 0 80px;
-        /* FIX: overflow must NOT be hidden so slides show outside the section */
         overflow: visible;
         background:
           linear-gradient(180deg, #cfe5e4 0 118px, transparent 118px 100%),
           linear-gradient(180deg, #0b5f64 0%, #0d6e73 40%, #171717 100%);
       }
-      /* Pseudo bg pattern — kept but clipped to the section visually */
       .portfolio-section::before {
         content: "";
         position: absolute;
@@ -1212,22 +1205,19 @@
         transform: translateY(-2px);
       }
 
-      /* ── SLIDER — FIXED ── */
+      /* ── SLIDER ── */
       .slider-shell {
         position: relative;
         z-index: 3;
         width: 100%;
         padding: 10px 0 20px;
-        /* FIX: must NOT clip overflow */
         overflow: visible;
       }
       .portfolioSwiper {
         width: 100%;
         padding: 20px 0 80px !important;
-        /* FIX: key fix — overflow visible so side slides are seen */
         overflow: visible !important;
       }
-      /* FIX: give swiper a clipping wrapper so only slides area shows */
       .swiper-clip-wrapper {
         overflow: hidden;
         padding: 20px 0 60px;
@@ -1261,8 +1251,6 @@
         box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
         border: 1px solid rgba(255, 255, 255, 0.35);
       }
-
-      /* ── MASONRY GRID ── */
       .masonry-grid {
         display: grid;
         grid-template-columns: 1.4fr 1fr 1fr 1fr;
@@ -1309,7 +1297,6 @@
         grid-column: 1/2;
         grid-row: 3/4;
       }
-
       .custom-nav {
         width: 52px !important;
         height: 52px !important;
@@ -2436,7 +2423,6 @@
         background: #b7d8d7;
         clip-path: polygon(0 18%, 2.2% 60%, 100% 60%, 100% 100%, 0 100%);
       }
-
       .footer-brand {
         flex: 1 1 260px;
         display: flex;
@@ -2464,7 +2450,6 @@
         letter-spacing: 1px;
         line-height: 1;
       }
-
       .footer-column h3 {
         font-size: 16px;
         font-weight: 700;
@@ -2579,59 +2564,61 @@
         opacity: 1;
         transform: none;
       }
-/* داخل @media (max-width: 768px) */
-.footer {
-  padding: 50px 24px 28px;
-}
-.footer-container {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
-}
-.footer-brand {
-  flex: unset;
-  width: 100%;
-  margin-top: 0;
-}
-.footer-links-group {
-  width: 100%;
-  flex: unset;
-  justify-content: flex-start;
-  gap: 40px;
-}
-.footer-social {
-  width: 100%;
-  min-width: unset;
-  flex: unset;
-}
-.footer-bottom-line {
-  margin-top: 32px;
-}
 
-/* وأضيف media query جديدة */
-@media (max-width: 480px) {
-  .footer {
-    padding: 36px 18px 22px;
-  }
-  .footer-container {
-    gap: 24px;
-  }
-  .brand-text-footer {
-    font-size: 28px;
-  }
-  .footer-links-group {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .footer-column h3 {
-    font-size: 14px;
-    margin-bottom: 14px;
-  }
-  .social-icons a {
-    width: 34px;
-    height: 34px;
-  }
-}
+      /* footer mobile */
+      @media (max-width: 768px) {
+        .footer {
+          padding: 50px 24px 28px;
+        }
+        .footer-container {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 32px;
+        }
+        .footer-brand {
+          flex: unset;
+          width: 100%;
+          margin-top: 0;
+        }
+        .footer-links-group {
+          width: 100%;
+          flex: unset;
+          justify-content: flex-start;
+          gap: 40px;
+        }
+        .footer-social {
+          width: 100%;
+          min-width: unset;
+          flex: unset;
+        }
+        .footer-bottom-line {
+          margin-top: 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer {
+          padding: 36px 18px 22px;
+        }
+        .footer-container {
+          gap: 24px;
+        }
+        .brand-text-footer {
+          font-size: 28px;
+        }
+        .footer-links-group {
+          flex-direction: column;
+          gap: 20px;
+        }
+        .footer-column h3 {
+          font-size: 14px;
+          margin-bottom: 14px;
+        }
+        .social-icons a {
+          width: 34px;
+          height: 34px;
+        }
+      }
+
       /* ── RESPONSIVE ── */
       @media (max-width: 900px) {
         .services-grid,
@@ -2677,17 +2664,6 @@
         }
         .submit-btn {
           max-width: 100%;
-        }
-        .footer {
-          padding: 50px 24px 28px;
-        }
-        .footer-container {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .footer-links-group,
-        .footer-social {
-          width: 100%;
         }
         .swiper-slide,
         .portfolio-card {
@@ -2742,7 +2718,35 @@
           grid-column: auto;
         }
       }
+      [dir="rtl"] .portfolio-section,
+[dir="rtl"] .portfolio-content,
+[dir="rtl"] .portfolio-card {
+  direction: rtl;
+}
 
+[dir="ltr"] .portfolio-section,
+[dir="ltr"] .portfolio-content,
+[dir="ltr"] .portfolio-card {
+  direction: ltr;
+}.swiper-button-prev {
+  left: 28px !important;
+  right: auto !important;
+}
+
+.swiper-button-next {
+  right: 28px !important;
+  left: auto !important;
+}
+
+[dir="rtl"] .swiper-button-prev {
+  right: 28px !important;
+  left: auto !important;
+}
+
+[dir="rtl"] .swiper-button-next {
+  left: 28px !important;
+  right: auto !important;
+}
     </style>
   </head>
   <body>
@@ -2832,7 +2836,6 @@
           data-i18n="nav_contact"
           >Contact</a
         >
-        <!-- MOBILE LANGUAGE BUTTONS -->
         <div class="mobile-lang-row">
           <button
             class="mobile-lang-btn active"
@@ -3146,8 +3149,6 @@
           >See All Projects</a
         >
       </div>
-
-      <!-- FIX: wrap swiper in a clip container so the overflow is controlled -->
       <div class="swiper-clip-wrapper">
         <div class="swiper portfolioSwiper">
           <div class="swiper-wrapper">
@@ -3594,15 +3595,35 @@
     <!-- FOOTER -->
     <div class="footer-wrapper">
       <div class="footer-top-shape"></div>
-      <footer class="footer">
-        <div class="footer-container">
+      <footer
+        class="footer"
+        style="
+          background: linear-gradient(180deg, #0b5f64, #083d40);
+          padding: 60px 40px 36px;
+          color: #fff;
+        "
+      >
+        <div
+          class="footer-container"
+          style="
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: flex-start;
+          "
+        >
           <div class="footer-brand reveal from-left">
             <div class="brand-icon">
               <span></span><span></span><span></span><span></span>
             </div>
             <div class="brand-text-footer">AAFAQ</div>
           </div>
-          <div class="footer-links-group reveal">
+          <div
+            class="footer-links-group reveal"
+            style="display: flex; gap: 60px; flex: 1 1 300px"
+          >
             <div class="footer-column">
               <h3 data-i18n="footer_nav">Navigation</h3>
               <ul>
@@ -3650,7 +3671,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-      /* ═══ TRANSLATIONS ═══ */
+      /* ═══════════════════════════════════════════
+         TRANSLATIONS
+      ═══════════════════════════════════════════ */
       const translations = {
         en: {
           nav_home: "Home",
@@ -3929,7 +3952,7 @@
         ],
       };
 
-      /* ── LANG ── */
+      /* ─────── LANG ─────── */
       let currentLangCode = localStorage.getItem("aafaq_lang") || "en";
 
       function updateMobileLangBtns(lang) {
@@ -3941,77 +3964,71 @@
           .classList.toggle("active", lang === "ar");
       }
 
-    function applyLang(lang) {
-  currentLangCode = lang;
-  localStorage.setItem("aafaq_lang", lang);
-
-  const t = translations[lang];
-  const html = document.getElementById("htmlRoot");
-
-  html.setAttribute("lang", lang);
-  html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-
-  document.body.style.fontFamily =
-    lang === "ar" ? "'Cairo',sans-serif" : "'Montserrat',sans-serif";
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const k = el.getAttribute("data-i18n");
-    if (t[k] !== undefined) el.textContent = t[k];
-  });
-
-  document.getElementById("currentLang").textContent = lang.toUpperCase();
-  updateMobileLangBtns(lang);
-  buildFaq(lang);
-  renderTestimonials();
-
-  if (window._typedInstance) window._typedInstance.destroy();
-
-  const strings =
-    lang === "ar"
-      ? ["رحلتك", "علامتك", "مشروعك", "قصة نجاحك"]
-      : ["JOURNEY", "BRAND", "PROJECT", "SUCCESS STORY"];
-
-  window._typedInstance = new Typed("#typedText", {
-    strings,
-    typeSpeed: 75,
-    backSpeed: 45,
-    backDelay: 1400,
-    startDelay: 300,
-    loop: true,
-    showCursor: true,
-    cursorChar: "|",
-  });
- initPortfolioSwiper(); // أهم سطر
-
-}
+      function applyLang(lang) {
+        currentLangCode = lang;
+        localStorage.setItem("aafaq_lang", lang);
+        const t = translations[lang];
+        const html = document.getElementById("htmlRoot");
+        html.setAttribute("lang", lang);
+        html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        document.body.style.fontFamily =
+          lang === "ar" ? "'Cairo',sans-serif" : "'Montserrat',sans-serif";
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const k = el.getAttribute("data-i18n");
+          if (t[k] !== undefined) el.textContent = t[k];
+        });
+        document.getElementById("currentLang").textContent = lang.toUpperCase();
+        updateMobileLangBtns(lang);
+        buildFaq(lang);
+        renderTestimonials();
+        if (window._typedInstance) window._typedInstance.destroy();
+        const strings =
+          lang === "ar"
+            ? ["رحلتك", "علامتك", "مشروعك", "قصة نجاحك"]
+            : ["JOURNEY", "BRAND", "PROJECT", "SUCCESS STORY"];
+        window._typedInstance = new Typed("#typedText", {
+          strings,
+          typeSpeed: 75,
+          backSpeed: 45,
+          backDelay: 1400,
+          startDelay: 300,
+          loop: true,
+          showCursor: true,
+          cursorChar: "|",
+        });
+        /* Re-init slider with correct RTL direction */
+        initPortfolioSwiper();
+      }
 
       function buildFaq(lang) {
         const list = document.getElementById("faqList");
         const items = faqData[lang] || faqData.en;
         list.innerHTML = items
-          .map(
-            (item, i) => `
-          <div class="faq-item" data-faq="${i}">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>${item.q}</span><span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer"><p>${item.a}</p></div>
-          </div>`,
-          )
+          .map(function (item, i) {
+            return (
+              '<div class="faq-item" data-faq="' +
+              i +
+              '"><button class="faq-question" type="button" aria-expanded="false"><span>' +
+              item.q +
+              '</span><span class="faq-icon">+</span></button><div class="faq-answer"><p>' +
+              item.a +
+              "</p></div></div>"
+            );
+          })
           .join("");
-        list.querySelectorAll(".faq-question").forEach((btn) => {
-          btn.addEventListener("click", () => {
+        list.querySelectorAll(".faq-question").forEach(function (btn) {
+          btn.addEventListener("click", function () {
             const item = btn.closest(".faq-item");
             const isOpen = item.classList.contains("open");
-            list
-              .querySelectorAll(".faq-item")
-              .forEach((i) => i.classList.remove("open"));
+            list.querySelectorAll(".faq-item").forEach(function (i) {
+              i.classList.remove("open");
+            });
             if (!isOpen) item.classList.add("open");
           });
         });
       }
 
-      /* ── MARQUEE ── */
+      /* ─────── MARQUEE ─────── */
       const clients = [
         { label: "X", small: false },
         {
@@ -4029,31 +4046,36 @@
         const track = document.getElementById("marqueeTrack");
         const double = [...clients, ...clients];
         track.innerHTML = double
-          .map(
-            (c) =>
-              `<div class="client-box ${c.small ? "small" : ""}">${c.label}</div>`,
-          )
+          .map(function (c) {
+            return (
+              '<div class="client-box ' +
+              (c.small ? "small" : "") +
+              '">' +
+              c.label +
+              "</div>"
+            );
+          })
           .join("");
       }
 
-      /* ── NAVBAR ── */
+      /* ─────── NAVBAR ─────── */
       const navbar = document.getElementById("navbar");
-      window.addEventListener("scroll", () =>
-        navbar.classList.toggle("scrolled", window.scrollY > 30),
-      );
+      window.addEventListener("scroll", function () {
+        navbar.classList.toggle("scrolled", window.scrollY > 30);
+      });
       const langDropdown = document.getElementById("langDropdown");
       const langBtn = document.getElementById("langBtn");
-      langBtn.addEventListener("click", (e) => {
+      langBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         langDropdown.classList.toggle("open");
       });
-      document.querySelectorAll("[data-switch-lang]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-switch-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
           applyLang(btn.dataset.switchLang);
           langDropdown.classList.remove("open");
         });
       });
-      document.addEventListener("click", (e) => {
+      document.addEventListener("click", function (e) {
         if (!langDropdown.contains(e.target))
           langDropdown.classList.remove("open");
       });
@@ -4061,7 +4083,7 @@
       const hamburgerBtn = document.getElementById("hamburgerBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       let menuOpen = false;
-      hamburgerBtn.addEventListener("click", () => {
+      hamburgerBtn.addEventListener("click", function () {
         menuOpen = !menuOpen;
         hamburgerBtn.classList.toggle("open", menuOpen);
         mobileMenu.classList.toggle("open", menuOpen);
@@ -4074,62 +4096,51 @@
         document.body.style.overflow = "";
       }
 
-      /* ── VIDEO POPUP ── */
+      /* ─────── VIDEO POPUP ─────── */
       const vidOverlay = document.getElementById("vidOverlay");
       const vidClose = document.getElementById("vidClose");
       const vidPopup = document.getElementById("vidPopup");
       const aboutPlayBtn = document.getElementById("aboutPlayBtn");
       function openVid() {
         vidOverlay.style.display = "flex";
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
             vidOverlay.classList.add("open");
-            setTimeout(() => {
+            setTimeout(function () {
               vidOverlay.classList.add("ready");
               if (vidPopup) {
                 vidPopup.currentTime = 0;
-                vidPopup.play().catch(() => {});
+                vidPopup.play().catch(function () {});
               }
             }, 80);
-          }),
-        );
+          });
+        });
       }
       function closeVid() {
         vidOverlay.classList.remove("ready");
-        setTimeout(() => {
+        setTimeout(function () {
           vidOverlay.classList.remove("open");
           vidOverlay.style.display = "none";
           if (vidPopup) vidPopup.pause();
         }, 1200);
       }
       aboutPlayBtn.addEventListener("click", openVid);
-      aboutPlayBtn.addEventListener("keydown", (e) => {
+      aboutPlayBtn.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openVid();
         }
       });
       vidClose.addEventListener("click", closeVid);
-      vidOverlay.addEventListener("click", (e) => {
+      vidOverlay.addEventListener("click", function (e) {
         if (e.target === vidOverlay) closeVid();
       });
-      document.addEventListener("keydown", (e) => {
+      document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && vidOverlay.classList.contains("open"))
           closeVid();
       });
 
-   
-  function updateSlidesStyle(swiper) {
-    swiper.slides.forEach((slide) => {
-      const active = slide.classList.contains("swiper-slide-active");
-      slide.style.transition =
-        "opacity 0.65s ease, transform 0.65s ease, filter 0.65s ease";
-      slide.style.opacity = active ? "1" : "0.45";
-      slide.style.transform = active ? "scale(1)" : "scale(0.82)";
-      slide.style.filter = active ? "blur(0)" : "blur(1px)";
-    });
-  }
-      /* ── TESTIMONIALS ── */
+      /* ─────── TESTIMONIALS ─────── */
       const testimonialSets = {
         en: [
           [
@@ -4191,47 +4202,51 @@
       function renderTestimonials() {
         ttrack.style.opacity = "0";
         ttrack.style.transform = "translateY(8px)";
-        setTimeout(() => {
+        setTimeout(function () {
           const sets = testimonialSets[currentLangCode] || testimonialSets.en;
           const set = sets[testimonialIndex % sets.length];
           ttrack.innerHTML = set
-            .map(
-              (item) => `
-            <div class="testimonial-card">
-              <div class="client-thumb"></div>
-              <div class="testimonial-content">
-                <div class="stars">${item.stars}</div><h4>${item.title}</h4><p>${item.text}</p>
-              </div>
-            </div>`,
-            )
+            .map(function (item) {
+              return (
+                '<div class="testimonial-card"><div class="client-thumb"></div><div class="testimonial-content"><div class="stars">' +
+                item.stars +
+                "</div><h4>" +
+                item.title +
+                "</h4><p>" +
+                item.text +
+                "</p></div></div>"
+              );
+            })
             .join("");
           ttrack.style.transition = "opacity .4s ease,transform .4s ease";
           ttrack.style.opacity = "1";
           ttrack.style.transform = "translateY(0)";
         }, 180);
       }
-      prevBtn.addEventListener("click", () => {
+      prevBtn.addEventListener("click", function () {
         testimonialIndex--;
         renderTestimonials();
       });
-      nextBtn.addEventListener("click", () => {
+      nextBtn.addEventListener("click", function () {
         testimonialIndex++;
         renderTestimonials();
       });
 
-      /* ── SCROLL REVEAL ── */
+      /* ─────── SCROLL REVEAL ─────── */
       const obsOpts = { threshold: 0.12, rootMargin: "0px 0px -40px 0px" };
-      const revObs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
+      const revObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
           if (e.isIntersecting) e.target.classList.add("visible");
           else e.target.classList.remove("visible");
         });
       }, obsOpts);
       document
         .querySelectorAll(".reveal,.reveal-stagger")
-        .forEach((el) => revObs.observe(el));
+        .forEach(function (el) {
+          revObs.observe(el);
+        });
 
-      /* ── FORM VALIDATION ── */
+      /* ─────── FORM VALIDATION ─────── */
       const form = document.getElementById("projectForm");
       const successBox = document.getElementById("formSuccess");
       const fields = {
@@ -4243,14 +4258,14 @@
         terms: document.getElementById("terms"),
       };
       function setError(id, msg) {
-        const g = document.getElementById(`group-${id}`);
+        const g = document.getElementById("group-" + id);
         if (!g) return;
         g.classList.add("error");
         const b = g.querySelector(".error-text");
         if (b) b.textContent = msg;
       }
       function clearError(id) {
-        const g = document.getElementById(`group-${id}`);
+        const g = document.getElementById("group-" + id);
         if (!g) return;
         g.classList.remove("error");
         const b = g.querySelector(".error-text");
@@ -4325,7 +4340,7 @@
       fields.phone.addEventListener("input", validate.phone);
       fields.description.addEventListener("input", validate.description);
       fields.terms.addEventListener("change", validate.terms);
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", function (e) {
         e.preventDefault();
         successBox.style.display = "none";
         if (
@@ -4342,70 +4357,93 @@
         }
       });
 
-      /* ── INIT ── */
-      buildMarquee();
-      applyLang(currentLangCode);
-      renderTestimonials();
- function initPortfolioSwiper() {
-  const isRTL = document.documentElement.getAttribute("dir") === "rtl";
-  const slidesCount = document.querySelectorAll(".portfolioSwiper .swiper-slide").length;
-  const middleIndex = Math.floor(slidesCount / 2);
+      /* ════════════════════════════════════════════
+         SLIDER — RTL-safe, clean implementation
+      ════════════════════════════════════════════ */
+      let portfolioSwiper = null;
 
-  if (portfolioSwiper) {
-    portfolioSwiper.destroy(true, true);
-  }
-
-  portfolioSwiper = new Swiper(".portfolioSwiper", {
-    loop: true,
-    centeredSlides: true,
-    slidesPerView: "auto",
-    initialSlide: middleIndex,
-    spaceBetween: 24,
-    speed: 850,
-    grabCursor: true,
-    watchSlidesProgress: true,
-    slideToClickedSlide: true,
-    loopAdditionalSlides: slidesCount,
-    rtl: isRTL,
-
-    mousewheel: {
-      forceToAxis: true,
-      releaseOnEdges: false,
-      sensitivity: 1
-    },
-
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev"
-    },
-
-    autoplay: {
-      delay: 3000,
-      disableOnInteraction: false
-    },
-
-    breakpoints: {
-      0: { spaceBetween: 14 },
-      768: { spaceBetween: 20 },
-      1200: { spaceBetween: 24 }
-    },
-
-    on: {
-      init(swiper) {
-        fixSideVisibility(swiper);
-      },
-      slideChangeTransitionEnd(swiper) {
-        fixSideVisibility(swiper);
-      },
-      touchEnd(swiper) {
-        fixSideVisibility(swiper);
+      function updateSlidesStyle(swiper) {
+        swiper.slides.forEach(function (slide) {
+          const active = slide.classList.contains("swiper-slide-active");
+          slide.style.transition =
+            "opacity 0.65s ease, transform 0.65s ease, filter 0.65s ease";
+          slide.style.opacity = active ? "1" : "0.45";
+          slide.style.transform = active ? "scale(1)" : "scale(0.82)";
+          slide.style.filter = active ? "blur(0)" : "blur(1px)";
+        });
       }
-    }
-  });
-}
 
-</script>
-<script>
+      function initPortfolioSwiper() {
+        const isRTL = document.documentElement.getAttribute("dir") === "rtl";
+        const container = document.querySelector(".portfolioSwiper");
+        if (!container) return;
+
+        /* Destroy previous instance */
+        if (portfolioSwiper && portfolioSwiper.destroy) {
+          portfolioSwiper.destroy(true, true);
+          portfolioSwiper = null;
+        }
+
+        /* Reset any residual inline styles */
+        container.querySelectorAll(".swiper-slide").forEach(function (s) {
+          s.style.opacity =
+            s.style.transform =
+            s.style.filter =
+            s.style.transition =
+              "";
+        });
+
+        portfolioSwiper = new Swiper(".portfolioSwiper", {
+          loop: true,
+          centeredSlides: true,
+          slidesPerView: "auto",
+          spaceBetween: 24,
+          speed: 850,
+          grabCursor: true,
+          slideToClickedSlide: true,
+          /* ← KEY FIX: tell Swiper which direction to use */
+          dir: isRTL ? "rtl" : "ltr",
+
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+
+          autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          },
+
+          breakpoints: {
+            0: { spaceBetween: 14 },
+            768: { spaceBetween: 20 },
+            1200: { spaceBetween: 24 },
+          },
+
+          on: {
+            init: function (s) {
+              updateSlidesStyle(s);
+            },
+            slideChange: function (s) {
+              updateSlidesStyle(s);
+            },
+            transitionEnd: function (s) {
+              updateSlidesStyle(s);
+            },
+            setTranslate: function (s) {
+              updateSlidesStyle(s);
+            },
+          },
+        });
+      }
+
+      /* ─────── INIT ─────── */
+      buildMarquee();
+      applyLang(currentLangCode); /* calls initPortfolioSwiper() internally */
+      renderTestimonials();
+    </script>
+    <script>
 
 (function() {
     'use strict';
@@ -4450,6 +4488,6 @@
     });
 
 })();
-</script>s
+</script>
   </body>
 </html>
